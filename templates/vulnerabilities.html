@@ -1,0 +1,126 @@
+{% extends "base.html" %} {% block content %}
+<div class="section card">
+  <h2>Vulnerabilities Explained</h2>
+  <p>
+    Learn how the simulator models common GSM weaknesses and how the detection
+    engine identifies suspicious behavior.
+  </p>
+</div>
+
+<div class="section grid grid-2">
+  <div class="card">
+    <h3>No mutual authentication in GSM</h3>
+    <p>
+      GSM phones authenticate to the network, but older standards do not
+      strongly authenticate the network to the device.
+    </p>
+    <p>
+      <strong>Simulation indicator:</strong> an unknown tower with matching
+      MCC/MNC appears and attracts phones.
+    </p>
+    <p>
+      <strong>Detection:</strong> sudden tower appearance, strong signal,
+      identity requests.
+    </p>
+    <p>
+      <strong>Mitigation:</strong> prefer LTE/5G, disable 2G where possible, use
+      mobile threat defense.
+    </p>
+  </div>
+  <div class="card">
+    <h3>Fake base station attraction</h3>
+    <p>
+      Rogue towers can advertise stronger signal strength and steal device
+      connections from legitimate cells.
+    </p>
+    <p>
+      <strong>Simulation indicator:</strong> a rogue tower set to a much
+      stronger dBm value.
+    </p>
+    <p>
+      <strong>Detection:</strong> unusually high signal strength and many
+      devices switching to the same tower.
+    </p>
+    <p>
+      <strong>Mitigation:</strong> monitor signal anomalies and enforce network
+      authentication.
+    </p>
+  </div>
+  <div class="card">
+    <h3>Downgrade attacks</h3>
+    <p>
+      An attacker can force a device from LTE/3G to weaker GSM, increasing
+      exposure to interception.
+    </p>
+    <p>
+      <strong>Simulation indicator:</strong> downgrade attempt events generated
+      by the rogue cell.
+    </p>
+    <p>
+      <strong>Detection:</strong> abnormal downgrade attempt patterns and
+      repeated identity requests.
+    </p>
+    <p>
+      <strong>Mitigation:</strong> disable 2G where possible and use devices
+      that refuse legacy fallback.
+    </p>
+  </div>
+  <div class="card">
+    <h3>Signal strength manipulation</h3>
+    <p>
+      Malicious towers may appear stronger than expected to override legitimate
+      coverage.
+    </p>
+    <p>
+      <strong>Simulation indicator:</strong> rogue signal strength is set much
+      higher than nearby cells.
+    </p>
+    <p>
+      <strong>Detection:</strong> high signal with rogue classification and
+      device migration.
+    </p>
+    <p>
+      <strong>Mitigation:</strong> analyze relative signal strengths and report
+      outliers.
+    </p>
+  </div>
+  <div class="card">
+    <h3>Abnormal LAC / Cell ID changes</h3>
+    <p>
+      Unexpected location area or cell identifier changes can indicate a fake
+      network announcing new identity data.
+    </p>
+    <p>
+      <strong>Simulation indicator:</strong> rogue tower appears with a
+      different LAC/Cell ID from the legitimate network.
+    </p>
+    <p>
+      <strong>Detection:</strong> unknown cell IDs and sudden tower additions
+      are flagged.
+    </p>
+    <p>
+      <strong>Mitigation:</strong> verify network identifiers against expected
+      infrastructure information.
+    </p>
+  </div>
+  <div class="card">
+    <h3>Weak encryption indication</h3>
+    <p>
+      A5/0 or unknown encryption means traffic is not protected and the
+      connection is risky.
+    </p>
+    <p>
+      <strong>Simulation indicator:</strong> rogue encryption mode set to A5/0
+      or unknown.
+    </p>
+    <p>
+      <strong>Detection:</strong> encryption state triggers high risk and
+      alerts.
+    </p>
+    <p>
+      <strong>Mitigation:</strong> avoid unencrypted 2G and enforce more secure
+      protocols.
+    </p>
+  </div>
+</div>
+{% endblock %}

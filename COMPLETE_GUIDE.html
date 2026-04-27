@@ -1,0 +1,321 @@
+
+<html>
+<head>
+    <title>GSM IMSI Catcher Detection System - Complete Guide</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 30px; }
+        h3 { color: #7f8c8d; }
+        code { background: #f4f4f4; padding: 2px 4px; border-radius: 3px; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto; }
+        .highlight { background: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; }
+    </style>
+</head>
+<body>
+    <h1>GSM IMSI Catcher Detection System - Complete Guide</h1>
+<h2>Overview</h2>
+<p>This document provides a comprehensive guide to the GSM IMSI Catcher Detection System and Rogue Base Station Simulator. This is an educational cybersecurity tool that simulates GSM network behavior to demonstrate IMSI catcher (Stingray) detection techniques.</p>
+<p><strong>Important</strong>: This is a safe, software-only simulation. No real GSM hardware, radio signals, or actual IMSI/IMEI data is used.</p>
+<hr />
+<h2>What Was Done (Setup and Fixes)</h2>
+<h3>Initial Issues and Fixes</h3>
+<ol>
+<li><strong>Flask Version Compatibility Issue</strong></li>
+<li><strong>Problem</strong>: The original <code>requirements.txt</code> specified <code>Flask==2.3.4</code>, but this version was not available in the package repository.</li>
+<li>
+<p><strong>Solution</strong>: Updated <code>requirements.txt</code> to use <code>Flask</code> (latest version: 3.1.3).</p>
+</li>
+<li>
+<p><strong>Deprecated Flask Method</strong></p>
+</li>
+<li><strong>Problem</strong>: The code used <code>@app.before_first_request</code>, which was removed in Flask 3.x.</li>
+<li><strong>Solution</strong>: Moved initialization code to the <code>if __name__ == "__main__":</code> block in <code>app.py</code>.</li>
+</ol>
+<h3>Code Changes Made</h3>
+<h4>requirements.txt</h4>
+<p><code>diff
+- Flask==2.3.4
++ Flask</code></p>
+<h4>app.py</h4>
+<ul>
+<li>Removed <code>@app.before_first_request</code> decorator</li>
+<li>Added initialization code directly in the main block:</li>
+</ul>
+<p><code>python
+if __name__ == "__main__":
+    # Create database and seed sample data if needed
+    db.initialize()
+    db.seed_sample_data()
+    engine.start_background_loop()
+    app.run(debug=True)</code></p>
+<hr />
+<h2>Demo Scenario</h2>
+<p>The system includes a 7-step educational demonstration of an IMSI catcher attack and detection:</p>
+<h3>Step-by-Step Scenario</h3>
+<ol>
+<li><strong>Normal Network Behavior</strong> (6 seconds)</li>
+<li>Baseline legitimate GSM network activity</li>
+<li>Legitimate towers broadcasting normally</li>
+<li>
+<p>Devices connecting to appropriate towers</p>
+</li>
+<li>
+<p><strong>Rogue Tower Appears</strong> (6 seconds)</p>
+</li>
+<li>A suspicious base station appears with unusually strong signal</li>
+<li>Rogue tower broadcasts with higher power than legitimate towers</li>
+<li>
+<p>Different MCC/MNC codes indicating foreign operator</p>
+</li>
+<li>
+<p><strong>Devices Switch to Rogue Tower</strong> (6 seconds)</p>
+</li>
+<li>Mobile devices automatically connect to the stronger rogue signal</li>
+<li>Rogue tower begins capturing device connections</li>
+<li>
+<p>Location tracking becomes possible</p>
+</li>
+<li>
+<p><strong>Identity Requests</strong> (6 seconds)</p>
+</li>
+<li>Rogue tower repeatedly requests device identities (IMSI/IMEI)</li>
+<li>Unusual frequency of identity requests detected</li>
+<li>
+<p>Privacy violation begins</p>
+</li>
+<li>
+<p><strong>Encryption Weakens</strong> (6 seconds)</p>
+</li>
+<li>Rogue tower forces encryption downgrade to A5/0 (weak encryption)</li>
+<li>Legitimate A5/1 encryption is bypassed</li>
+<li>
+<p>Communications become interceptable</p>
+</li>
+<li>
+<p><strong>Detection Raises Alerts</strong> (6 seconds)</p>
+</li>
+<li>Detection engine identifies suspicious patterns</li>
+<li>High/critical risk alerts generated</li>
+<li>
+<p>Multiple red flags trigger automated detection</p>
+</li>
+<li>
+<p><strong>Mitigation Recommendations</strong> (6 seconds)</p>
+</li>
+<li>System provides security recommendations</li>
+<li>Suggests countermeasures and monitoring</li>
+<li>Educational outcomes presented</li>
+</ol>
+<hr />
+<h2>Code Architecture and Explanation</h2>
+<h3>Project Structure</h3>
+<p><code>GSM/
+├── app.py                 # Flask web server and API routes
+├── database.py           # SQLite database management
+├── detection_engine.py   # Risk scoring and alert generation
+├── simulator.py          # Simulation engine and scenario control
+├── requirements.txt      # Python dependencies
+├── README.md            # Project documentation
+├── data/
+│   └── gsm_simulation.db # SQLite database file
+├── static/
+│   ├── css/
+│   │   └── style.css    # Dark dashboard styling
+│   └── js/
+│       ├── dashboard.js # Dashboard charts and polling
+│       └── simulator.js # Simulator controls and API calls
+└── templates/
+    ├── base.html        # Base HTML template
+    ├── dashboard.html   # Main dashboard view
+    ├── index.html       # Home page
+    ├── simulator.html   # Simulator controls
+    └── vulnerabilities.html # Educational content</code></p>
+<h3>Core Components</h3>
+<h4>1. app.py - Web Server</h4>
+<ul>
+<li><strong>Flask Application</strong>: Main web server with routes for all pages</li>
+<li><strong>API Endpoints</strong>: RESTful APIs for data retrieval and control</li>
+<li><strong>Initialization</strong>: Sets up database, simulation engine, and detection engine</li>
+</ul>
+<p><strong>Key Routes:</strong></p>
+<ul>
+<li><code>/</code> - Home page with GSM concepts</li>
+<li><code>/dashboard</code> - Real-time monitoring dashboard</li>
+<li><code>/simulator</code> - Simulation controls</li>
+<li><code>/vulnerabilities</code> - Educational content</li>
+<li><code>/api/*</code> - Data and control APIs</li>
+</ul>
+<h4>2. database.py - Data Management</h4>
+<ul>
+<li><strong>SQLite Database</strong>: Lightweight, file-based database</li>
+<li><strong>Schema Management</strong>: Creates tables for towers, devices, alerts, events</li>
+<li><strong>Data Seeding</strong>: Populates sample legitimate towers and devices</li>
+<li><strong>CRUD Operations</strong>: Create, read, update, delete operations</li>
+</ul>
+<p><strong>Database Tables:</strong></p>
+<ul>
+<li><code>towers</code> - Cell tower information</li>
+<li><code>devices</code> - Mobile device data</li>
+<li><code>alerts</code> - Detection alerts</li>
+<li><code>events</code> - System events log</li>
+</ul>
+<h4>3. simulator.py - Simulation Engine</h4>
+<ul>
+<li><strong>Background Threading</strong>: Continuous simulation loop</li>
+<li><strong>Tower Management</strong>: Creates and manages legitimate and rogue towers</li>
+<li><strong>Device Simulation</strong>: Simulates mobile device behavior</li>
+<li><strong>Scenario Control</strong>: 7-step attack demonstration</li>
+<li><strong>Event Generation</strong>: Creates realistic network events</li>
+</ul>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Dynamic tower creation based on configuration</li>
+<li>Signal strength simulation with random variation</li>
+<li>Device connection logic (strongest signal preference)</li>
+<li>Rogue tower behavior (identity requests, encryption downgrades)</li>
+</ul>
+<h4>4. detection_engine.py - Risk Analysis</h4>
+<ul>
+<li><strong>Pattern Recognition</strong>: Identifies suspicious tower behavior</li>
+<li><strong>Risk Scoring</strong>: Calculates threat levels for towers</li>
+<li><strong>Alert Generation</strong>: Creates alerts based on detection rules</li>
+<li><strong>Network Evaluation</strong>: Continuous monitoring of network state</li>
+</ul>
+<p><strong>Detection Rules:</strong></p>
+<ul>
+<li>Unusual signal strength patterns</li>
+<li>Foreign MCC/MNC codes</li>
+<li>Frequent identity requests</li>
+<li>Encryption downgrade attempts</li>
+<li>Abnormal broadcast intervals</li>
+</ul>
+<h3>Frontend Components</h3>
+<h4>JavaScript Files</h4>
+<ul>
+<li><strong>dashboard.js</strong>: Updates charts, polls API for live data</li>
+<li><strong>simulator.js</strong>: Handles simulator controls, sends configuration</li>
+</ul>
+<h4>HTML Templates</h4>
+<ul>
+<li><strong>Responsive Design</strong>: Mobile-friendly interface</li>
+<li><strong>Real-time Updates</strong>: Live data via JavaScript polling</li>
+<li><strong>Chart.js Integration</strong>: Visual risk scoring and statistics</li>
+</ul>
+<hr />
+<h2>Complete Workflow</h2>
+<h3>Installation and Setup</h3>
+<ol>
+<li><strong>Navigate to Project Directory</strong></li>
+</ol>
+<p><code>bash
+   cd /home/night_112/Documents/GSM</code></p>
+<ol>
+<li><strong>Create Virtual Environment</strong></li>
+</ol>
+<p><code>bash
+   python3 -m venv venv
+   source venv/bin/activate  # Linux/Mac
+   # OR
+   venv\Scripts\activate     # Windows</code></p>
+<ol>
+<li><strong>Install Dependencies</strong></li>
+</ol>
+<p><code>bash
+   pip install -r requirements.txt</code></p>
+<ol>
+<li><strong>Start Application</strong></li>
+</ol>
+<p><code>bash
+   python app.py</code></p>
+<ol>
+<li><strong>Access Web Interface</strong></li>
+<li>Open browser: <code>http://127.0.0.1:5000</code></li>
+</ol>
+<h3>Using the System</h3>
+<h4>Step 1: Understand Concepts</h4>
+<ul>
+<li>Visit home page (<code>/</code>) to learn GSM basics</li>
+<li>Read about IMSI catchers and detection methods</li>
+</ul>
+<h4>Step 2: Monitor Dashboard</h4>
+<ul>
+<li>Navigate to <code>/dashboard</code></li>
+<li>View initial network statistics</li>
+<li>Observe risk scoring and alerts</li>
+</ul>
+<h4>Step 3: Configure Simulator</h4>
+<ul>
+<li>Go to <code>/simulator</code></li>
+<li>Adjust parameters:</li>
+<li>Number of legitimate towers (1-8)</li>
+<li>Number of devices (2-12)</li>
+<li>Rogue tower settings (signal strength, encryption, etc.)</li>
+</ul>
+<h4>Step 4: Start Simulation</h4>
+<ul>
+<li>Click "Start Simulation"</li>
+<li>Watch towers and devices populate</li>
+<li>Monitor live event log</li>
+</ul>
+<h4>Step 5: Run Attack Scenario</h4>
+<ul>
+<li>Click "Run Attack Scenario"</li>
+<li>Observe 7-step demonstration:</li>
+<li>Normal network</li>
+<li>Rogue appears</li>
+<li>Devices switch</li>
+<li>Identity requests</li>
+<li>Encryption weakens</li>
+<li>Alerts trigger</li>
+<li>Mitigation shown</li>
+</ul>
+<h4>Step 6: Analyze Results</h4>
+<ul>
+<li>Check dashboard for risk scores</li>
+<li>Review alerts in alerts table</li>
+<li>Examine event log for detailed activity</li>
+</ul>
+<h4>Step 7: Experiment Further</h4>
+<ul>
+<li>Modify simulator parameters</li>
+<li>Create custom scenarios</li>
+<li>Test different detection thresholds</li>
+</ul>
+<h3>Educational Outcomes</h3>
+<ul>
+<li><strong>Understand GSM Vulnerabilities</strong>: Learn how IMSI catchers work</li>
+<li><strong>Detection Techniques</strong>: See automated pattern recognition</li>
+<li><strong>Risk Assessment</strong>: Observe real-time threat scoring</li>
+<li><strong>Mitigation Strategies</strong>: Review security recommendations</li>
+</ul>
+<h3>Troubleshooting</h3>
+<ul>
+<li><strong>Flask Not Found</strong>: Ensure virtual environment is activated</li>
+<li><strong>Port Already in Use</strong>: Kill process on port 5000 or change port</li>
+<li><strong>Database Issues</strong>: Delete <code>data/gsm_simulation.db</code> and restart</li>
+<li><strong>No Updates</strong>: Check browser console for JavaScript errors</li>
+</ul>
+<hr />
+<h2>Technical Specifications</h2>
+<ul>
+<li><strong>Backend</strong>: Python 3.x with Flask web framework</li>
+<li><strong>Database</strong>: SQLite 3 (file-based)</li>
+<li><strong>Frontend</strong>: HTML5, CSS3, JavaScript (ES6+)</li>
+<li><strong>Charts</strong>: Chart.js for data visualization</li>
+<li><strong>Threading</strong>: Background simulation with Python threading</li>
+<li><strong>Real-time Updates</strong>: AJAX polling every 2 seconds</li>
+</ul>
+<h2>Security Notes</h2>
+<ul>
+<li><strong>Educational Only</strong>: No real GSM interception capabilities</li>
+<li><strong>Safe Simulation</strong>: All data is synthetic and local</li>
+<li><strong>No Network Access</strong>: Does not communicate with real cellular networks</li>
+<li><strong>Privacy Compliant</strong>: No actual device identifiers used</li>
+</ul>
+<hr />
+<p><em>Generated on April 26, 2026</em>
+<em>GSM IMSI Catcher Detection System v1.0</em></content>
+<parameter name="filePath">/home/night_112/Documents/GSM/COMPLETE_GUIDE.md</p>
+</body>
+</html>

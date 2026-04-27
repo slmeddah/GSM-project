@@ -1,0 +1,85 @@
+{% extends "base.html" %} {% block content %}
+<div class="section card">
+  <h2>Detection Dashboard</h2>
+  <p>
+    Monitor suspicious towers, alerts, and risk metrics in real time. The
+    dashboard updates as the simulator generates events.
+  </p>
+</div>
+
+<div class="section status-panel">
+  <div class="status-card card">
+    <strong id="card-towers">0</strong><span>Towers</span>
+  </div>
+  <div class="status-card card">
+    <strong id="card-devices">0</strong><span>Devices</span>
+  </div>
+  <div class="status-card card">
+    <strong id="card-alerts">0</strong><span>Alerts</span>
+  </div>
+  <div class="status-card card">
+    <strong id="card-events">0</strong><span>Recent Events</span>
+  </div>
+</div>
+
+<div class="section card">
+  <h3>Current detection step</h3>
+  <p id="dashboard-step" class="text-muted">Idle</p>
+</div>
+
+<div class="section grid grid-2">
+  <div class="card">
+    <h3>Signal Strength</h3>
+    <canvas id="signal-chart" height="160"></canvas>
+  </div>
+  <div class="card">
+    <h3>Risk Score</h3>
+    <canvas id="risk-chart" height="160"></canvas>
+  </div>
+</div>
+
+<div class="section grid grid-2">
+  <div class="card">
+    <h3>Identity Requests</h3>
+    <canvas id="identity-chart" height="160"></canvas>
+  </div>
+  <div class="card">
+    <h3>Device Connections</h3>
+    <canvas id="connections-chart" height="160"></canvas>
+  </div>
+</div>
+
+<div class="section grid grid-2">
+  <div class="card">
+    <h3>Recent Alerts</h3>
+    <table id="alerts-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Severity</th>
+          <th>Rule</th>
+          <th>Explanation</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Event Timeline</h3>
+    <table id="dashboard-events-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Tower</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

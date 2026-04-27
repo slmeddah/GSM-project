@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GSM IMSI Catcher Detection</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">GSM IMSI Catcher Detection</div>
+        <div class="links">
+          <a href="/">Home</a>
+          <a href="/simulator">Simulator</a>
+          <a href="/dashboard">Dashboard</a>
+          <a href="/vulnerabilities">Vulnerabilities</a>
+        </div>
+      </nav>
+    </header>
+    <main class="main-content">{% block content %}{% endblock %}</main>
+    <footer>
+      &copy; 2026 Safe Lab Simulation. All behavior is synthetic and educational
+      only.
+    </footer>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

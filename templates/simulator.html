@@ -1,0 +1,140 @@
+{% extends "base.html" %} {% block content %}
+<div class="section card">
+  <h2>Rogue Base Station Simulator</h2>
+  <p>
+    Configure synthetic cellular behavior and run a safe simulation of
+    legitimate towers, devices, and a potential rogue cell.
+  </p>
+</div>
+
+<div class="section grid grid-2">
+  <div class="card">
+    <h3>Simulation Controls</h3>
+    <label for="num-legit-towers">Number of legitimate towers</label>
+    <input id="num-legit-towers" type="number" min="1" max="8" value="3" />
+
+    <label for="num-devices">Number of mobile devices</label>
+    <input id="num-devices" type="number" min="2" max="12" value="5" />
+
+    <label for="rogue-enabled">Rogue tower enabled</label>
+    <input id="rogue-enabled" type="checkbox" checked />
+
+    <label for="rogue-signal-strength">Rogue tower signal strength (dBm)</label>
+    <input
+      id="rogue-signal-strength"
+      type="number"
+      min="-100"
+      max="-40"
+      value="-45"
+    />
+
+    <label for="rogue-encryption-mode">Rogue tower encryption mode</label>
+    <select id="rogue-encryption-mode">
+      <option value="A5/1">A5/1</option>
+      <option value="A5/0" selected>A5/0</option>
+      <option value="unknown">unknown</option>
+    </select>
+
+    <label for="rogue-mcc-mnc">Rogue tower MCC/MNC</label>
+    <input id="rogue-mcc-mnc" type="text" value="310/260" />
+
+    <label for="rogue-lac">Rogue tower LAC</label>
+    <input id="rogue-lac" type="text" value="666" />
+
+    <label for="rogue-cell-id">Rogue tower Cell ID</label>
+    <input id="rogue-cell-id" type="text" value="9999" />
+
+    <label for="identity-request-freq">Identity request frequency</label>
+    <input id="identity-request-freq" type="number" min="0" max="6" value="3" />
+
+    <label for="downgrade-attempt">Downgrade attempt enabled</label>
+    <input id="downgrade-attempt" type="checkbox" checked />
+
+    <label for="broadcast-interval">Broadcast interval (seconds)</label>
+    <input id="broadcast-interval" type="number" min="1" max="6" value="2" />
+
+    <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px">
+      <button id="start-button" class="button button-primary">
+        Start Simulation
+      </button>
+      <button id="stop-button" class="button button-secondary">
+        Stop Simulation
+      </button>
+      <button id="reset-button" class="button button-danger">
+        Reset Simulation
+      </button>
+      <button id="scenario-button" class="button button-primary">
+        Run Attack Scenario
+      </button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Simulation Status</h3>
+    <div class="status-panel">
+      <div class="status-card card">
+        <strong id="tower-count">0</strong>
+        <span>Active towers</span>
+      </div>
+      <div class="status-card card">
+        <strong id="device-count">0</strong>
+        <span>Devices</span>
+      </div>
+      <div class="status-card card">
+        <strong id="alert-count">0</strong>
+        <span>Alerts total</span>
+      </div>
+      <div class="status-card card">
+        <strong id="event-count">0</strong>
+        <span>Recent events</span>
+      </div>
+    </div>
+    <div style="margin-top: 18px">
+      <h4>Current scenario</h4>
+      <p id="scenario-step" class="text-muted">Idle</p>
+      <h4>Simulation state</h4>
+      <p id="simulation-status" class="text-muted">Stopped</p>
+    </div>
+  </div>
+</div>
+
+<div class="section grid grid-2">
+  <div class="card">
+    <h3>Nearby Towers</h3>
+    <table id="towers-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>MCC/MNC</th>
+          <th>LAC</th>
+          <th>Cell ID</th>
+          <th>Signal</th>
+          <th>Encryption</th>
+          <th>Status</th>
+          <th>Risk</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Connected Devices</h3>
+    <table id="devices-table">
+      <thead>
+        <tr>
+          <th>Device</th>
+          <th>Connected Tower</th>
+          <th>Last Seen</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section card">
+  <h3>Live Event Log</h3>
+  <div id="event-log" class="event-log"></div>
+</div>
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/simulator.js') }}"></script>
+{% endblock %}

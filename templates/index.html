@@ -1,0 +1,100 @@
+{% extends "base.html" %} {% block content %}
+<div class="section card">
+  <h2>GSM IMSI Catcher Detection System</h2>
+  <p>
+    This safe laboratory simulation demonstrates how rogue base stations and
+    IMSI catchers can abuse GSM weaknesses, and how a detection system can
+    identify suspicious cellular behavior.
+  </p>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>What is GSM?</h3>
+      <p>
+        GSM is a legacy mobile communication standard used for voice and basic
+        data. It uses mobile network identifiers, location area codes, and cell
+        IDs to connect phones to towers.
+      </p>
+    </div>
+    <div class="card">
+      <h3>What is an IMSI?</h3>
+      <p>
+        An IMSI is a subscriber identity used by a mobile network to
+        authenticate a device. In this simulation, IMSI exchange is represented
+        by synthetic identity request events.
+      </p>
+    </div>
+    <div class="card">
+      <h3>What is an IMSI catcher?</h3>
+      <p>
+        An IMSI catcher is a fake cellular tower that pretends to be a real
+        network. It can trick phones into connecting and request identity data
+        or force weaker encryption.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Safe simulation notice</h3>
+      <p>
+        This demo is 100% synthetic. It does not connect to radio hardware or
+        capture any real IMSI, IMEI, or cellular traffic.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="section card">
+  <h3>Key GSM vulnerabilities simulated</h3>
+  <ul>
+    <li>
+      <strong>No mutual authentication:</strong> the network is not strongly
+      authenticated to the phone.
+    </li>
+    <li>
+      <strong>Fake base station attraction:</strong> an attacker can set up a
+      strong tower to attract nearby phones.
+    </li>
+    <li>
+      <strong>Downgrade attacks:</strong> phones can be forced from LTE/3G to
+      GSM.
+    </li>
+    <li>
+      <strong>Signal strength manipulation:</strong> rogue towers may appear
+      much stronger than nearby legitimate cells.
+    </li>
+    <li>
+      <strong>Abnormal LAC/Cell ID changes:</strong> suspicious tower identity
+      changes indicate spoofing.
+    </li>
+    <li>
+      <strong>Weak encryption:</strong> A5/0 or unknown encryption is dangerous.
+    </li>
+    <li>
+      <strong>Forced identity requests:</strong> repeated identity collection is
+      a red flag.
+    </li>
+  </ul>
+</div>
+
+<div class="section grid grid-3">
+  <div class="card">
+    <h4>Interactive simulation</h4>
+    <p>
+      Use the Simulator page to configure simulated towers, devices, and rogue
+      attack behavior.
+    </p>
+  </div>
+  <div class="card">
+    <h4>Detection dashboard</h4>
+    <p>
+      Watch the Dashboard page for live alerts, risk metrics, and chart updates
+      as the simulation runs.
+    </p>
+  </div>
+  <div class="card">
+    <h4>Presentation mode</h4>
+    <p>
+      Run the guided scenario to move from normal behavior to a suspected rogue
+      base station incident.
+    </p>
+  </div>
+</div>
+{% endblock %}
