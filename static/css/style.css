@@ -198,7 +198,7 @@ tbody tr:hover {
 
 input,
 select {
-  width: 100%;
+  width: 90%;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: #0f172a;
